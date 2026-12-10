@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NOVALY - Connect. Share. Discover.</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;font-family:Arial,sans-serif;background:#f4f5f9;color:#171923}
+
+header{background:#171923;color:white;padding:20px;text-align:center}
+
+header h1{margin:0;color:#9d8cff;font-size:30px}
+
+header p{margin:6px 0 0}
+
+main{max-width:600px;margin:25px auto;padding:15px}
+
+.card{background:white;padding:20px;border-radius:16px;margin-bottom:18px;box-shadow:0 3px 15px #0000000b}
+
+button{border:0;border-radius:9px;padding:11px 17px;background:#7462e8;color:white;font-weight:bold}
+
+input{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px;margin:8px 0}
+
+.post{border-top:1px solid #eee;padding-top:15px;margin-top:15px}
+
+.muted{color:#777;font-size:13px}
+
+footer{text-align:center;padding:25px;color:#777}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>NOVALY</h1>
+
+<p>Connect. Share. Discover.</p>
+
+</header>
+
+<main>
+
+<div class="card">
+
+<h2>Welcome to NOVALY 👋</h2>
+
+<p>A place to connect, share ideas and discover something new.</p>
+
+</div>
+
+<div class="card">
+
+<h3>Create a post</h3>
+
+<input id="username" placeholder="Your display name">
+
+<input id="message" placeholder="What's on your mind?">
+
+<button onclick="addPost()">Share post</button>
+
+</div>
+
+<div class="card">
+
+<h3>Community feed</h3>
+
+<div id="feed">
+
+<p class="muted">Welcome! Be the first to share something.</p>
+
+</div>
+
+</div>
+
+</main>
+
+<footer>
+
+© 2026 NOVALY Technologies<br>
+
+Connect. Share. Discover.
+
+</footer>
+
+<script>
+
+function addPost(){
+
+const name=document.getElementById('username').value.trim();
+
+const message=document.getElementById('message').value.trim();
+
+if(!name||!message){
+
+alert('Please enter your name and a message.');
+
+return;
+
+}
+
+const feed=document.getElementById('feed');
+
+if(feed.querySelector('.muted')) feed.innerHTML='';
+
+const post=document.createElement('div');
+
+post.className='post';
+
+const author=document.createElement('strong');
+
+author.textContent=name;
+
+const content=document.createElement('p');
+
+content.textContent=message;
+
+const like=document.createElement('button');
+
+like.textContent='♡ Like 0';
+
+let count=0;
+
+like.onclick=()=>{
+
+count++;
+
+like.textContent='♥ Like '+count;
+
+};
+
+post.append(author,content,like);
+
+feed.prepend(post);
+
+document.getElementById('message').value='';
+
+}
+
+</script>
+
+</body>
+
+</html>
